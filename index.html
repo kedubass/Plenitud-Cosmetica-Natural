@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lorena Quintero · Cosmética Natural</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/logo-lorena-quintero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       BARRA SUPERIOR ÚNICA: Todos los botones en la parte superior
+       ===================================================================== -->
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="header-brand-bar">
+        <button class="brand-mark" type="button" data-nav="catalogo" aria-label="Ir al catálogo principal">
+          <span class="brand-logo-frame">
+            <img src="assets/brand/logo-lorena-quintero.jpg" alt="Logo Lorena Quintero Cosmética Natural">
+          </span>
+          <span class="brand-wordmark">
+            <span class="brand-title">
+              Lorena Quint<span class="breeze-tail"><span class="breeze-ch1">e</span><span class="breeze-ch2">r</span><span class="breeze-ch3">o</span></span>
+              <svg class="breeze-foliage" width="76" height="34" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                <path d="M0 19C6 18 11 15.5 16 13.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.52"/>
+                <g class="leaf-drift-a">
+                  <path d="M13 13C15.5 9.5 20.5 9 23 11.5C20 14.5 15.5 15 13 13Z" fill="currentColor" opacity="0.72"/>
+                  <path d="M13.5 13C16.5 12 19.5 11.6 22.2 11.6" stroke="#FFFDF9" stroke-width="0.6" stroke-linecap="round" opacity="0.65"/>
+                </g>
+                <g class="leaf-drift-b">
+                  <path d="M25 18C27.5 15 31.5 14.5 33.5 16.5C31 19 27.5 19.5 25 18Z" fill="#566D52" opacity="0.58"/>
+                </g>
+                <g class="leaf-drift-c">
+                  <path d="M29 9.5C31.2 6.8 34.5 6.4 36.2 8.2C34 10.4 31.2 10.8 29 9.5Z" fill="currentColor" opacity="0.48"/>
+                  <circle cx="42" cy="11.5" r="1.4" fill="#566D52" opacity="0.45"/>
+                  <path d="M46 6.5C47.8 4.8 50.2 4.6 51.5 6C49.8 7.5 47.8 7.7 46 6.5Z" fill="currentColor" opacity="0.34"/>
+                  <circle cx="56" cy="8.5" r="1.05" fill="currentColor" opacity="0.25"/>
+                </g>
+              </svg>
+            </span>
+            <span class="brand-subtitle">Cosmética Natural</span>
+          </span>
+        </button>
+
+        <div class="top-actions">
+          <button class="db-pill" type="button" id="btnOpenDbModal" data-admin-only hidden title="Estado de la base de datos SQLite">
+            <span class="db-dot" aria-hidden="true"></span>
+            <span id="dbModeLabel">SQLite Conectada</span>
+          </button>
+
+          <button class="btn btn-outline btn-sm" type="button" id="btnOpenAuthModal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span id="authBtnLabel">Iniciar Sesión / Registrarse</span>
+          </button>
+
+          <!-- Carrito de pedido en parte superior derecha (oculto en modo Admin) -->
+          <button class="btn cart-btn" type="button" id="btnOpenCart" data-client-only aria-label="Abrir carrito de pedido">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span>Carrito</span>
+            <span class="cart-count tabular-nums" id="cartCountBadge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-nav-bar">
+        <nav class="top-nav-links" aria-label="Navegación principal">
+          <button class="nav-btn is-active" type="button" data-nav="catalogo">Catálogo</button>
+          <button class="nav-btn" type="button" data-nav="esencia">Nuestra Esencia</button>
+
+          <!-- Pestañas exclusivas del Backend Administrativo -->
+          <button class="nav-btn is-admin-tab" type="button" data-nav="inventario" data-admin-only hidden>
+            Panel Stock
+            <span id="navAlertCount" class="nav-badge-alert" hidden>0</span>
+          </button>
+          <button class="nav-btn is-admin-tab" type="button" data-nav="catalogo-admin" data-admin-only hidden>
+            Agregar Productos
+          </button>
+          <button class="nav-btn is-admin-tab" type="button" data-nav="rotacion" data-admin-only hidden>
+            Menor Rotación
+          </button>
+          <button class="nav-btn is-admin-tab" type="button" data-nav="lotes" data-admin-only hidden>
+            Lotes &amp; Proveedores
+          </button>
+          <button class="nav-btn is-admin-tab" type="button" data-nav="historial" data-admin-only hidden>
+            Historial Ventas
+          </button>
+          <button class="nav-btn is-admin-tab" type="button" data-nav="devoluciones" data-admin-only hidden>
+            Devoluciones
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ===================================================================
+         VISTA PÚBLICA 1: CATÁLOGO (Clientes: solo productos, fotos y precios)
+         Admin logueado ve además botón "Editar" para modificar todo
+         =================================================================== -->
+    <section id="view-catalogo" class="view-section is-active">
+      <div class="hero-editorial">
+        <div class="hero-content">
+          <div class="hero-brand-lockup">
+            <div class="hero-brand-badge">
+              <img src="assets/brand/logo-lorena-quintero.jpg" alt="Sello oficial Lorena Quintero Cosmética Natural">
+            </div>
+            <span class="hero-eyebrow">Botánica Pura · Formulación Artesanal</span>
+          </div>
+          <h1 class="hero-title">Rituales diarios con ingredientes vivos de la naturaleza.</h1>
+          <p class="hero-desc">
+            Elaboramos cosmética consciente en pequeños lotes con aceites prensados en frío, extractos florales y activos biodegradables que respetan el equilibrio real de tu piel y cabello.
+          </p>
+          <div class="hero-trust-strip">
+            <div>
+              <div class="hero-stat-value">100%</div>
+              <div class="hero-stat-label">Extractos botánicos</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">0%</div>
+              <div class="hero-stat-label">Parabenos y sulfatos</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">Artesanal</div>
+              <div class="hero-stat-label">Preparación fresca</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media" id="heroZoomTrigger" role="button" tabindex="0" aria-label="Ampliar fotografía de colección botánica">
+          <img src="assets/products/hero-botanical.jpg" alt="Colección botánica Lorena Quintero Cosmética Natural">
+          <span class="zoom-hint-pill">Clic para ampliar</span>
+        </div>
+      </div>
+
+      <div class="section-toolbar">
+        <div class="category-filters" id="categoryFilterBar" role="tablist" aria-label="Filtrar por categoría"></div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="catalogSearchInput" class="search-input" placeholder="Buscar producto o beneficio...">
+        </div>
+      </div>
+
+      <div class="products-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- VISTA PÚBLICA 2: NUESTRA ESENCIA -->
+    <section id="view-esencia" class="view-section">
+      <div class="hero-editorial">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Lorena Quintero · Cosmética Natural</span>
+          <h1 class="hero-title">Respaldo artesanal, honestidad en cada fórmula.</h1>
+          <p class="hero-desc">
+            Nacimos como un emprendimiento familiar convencido de que el cuidado personal no necesita químicos agresivos. Cada sérum, jabón o tónico conserva el aroma, textura y pureza de su materia prima vegetal.
+          </p>
+        </div>
+        <div class="hero-media" style="display:grid; place-items:center; background:#F6F3EC; cursor:default; padding:2rem;">
+          <img src="assets/brand/logo-lorena-quintero.jpg" alt="Logo oficial Lorena Quintero Cosmética Natural" style="max-width:290px; height:auto; border-radius:16px;">
+        </div>
+      </div>
+
+      <div class="essence-grid">
+        <article class="essence-card">
+          <h3>Prensado en Frío</h3>
+          <p>Nuestros aceites de rosa mosqueta, argán y jojoba conservan íntegros sus ácidos grasos esenciales y antioxidantes naturales.</p>
+        </article>
+        <article class="essence-card">
+          <h3>Saponificación Tradicional</h3>
+          <p>Nuestros jabones de caléndula y avena maduran lentamente para ofrecer una espuma cremosa, suave y respetuosa con la barrera cutánea.</p>
+        </article>
+        <article class="essence-card">
+          <h3>Atención Cercana y Directa</h3>
+          <p>Arma tu carrito en línea para retiro en mostrador o envío a domicilio, con asesoría personalizada según tu tipo de piel.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACKEND ADMIN 1: PANEL DE STOCK (Con precio de fábrica y +1 / -1)
+         =================================================================== -->
+    <section id="view-inventario" class="view-section" data-admin-only hidden>
+      <div class="admin-banner-strip">
+        <div>
+          <h2>Backend Administrativo · Panel de Stock</h2>
+          <p>Control exclusivo para administración: costos de fábrica, existencias reales y salidas directas a historial de ventas.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="catalogo-admin">+ Agregar Nuevo Producto</button>
+      </div>
+
+      <div class="kpi-grid" id="inventoryKpiGrid"></div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2 class="panel-card-title">Existencias, Precio de Fábrica y Ajuste Rápido</h2>
+          <div class="category-filters" id="inventoryFilterBar">
+            <button class="filter-chip is-active" type="button" data-inv-filter="all">Todos</button>
+            <button class="filter-chip" type="button" data-inv-filter="critical">En alerta roja</button>
+            <button class="filter-chip" type="button" data-inv-filter="ok">Stock óptimo</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio Fábrica</th>
+                <th>Precio Venta</th>
+                <th>Stock Restante</th>
+                <th>Alarma (&lt; 8)</th>
+                <th>Estado</th>
+                <th>Agregar Stock (+1)</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACKEND ADMIN 2: AGREGAR Y EDITAR PRODUCTOS DEL CATÁLOGO
+         =================================================================== -->
+    <section id="view-catalogo-admin" class="view-section" data-admin-only hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Gestión de Catálogo · Agregar y Editar Productos</h1>
+          <p>Crea nuevas referencias o edita precios, fotografías, textos, costos de fábrica y códigos de barras.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Agregar Nuevo Producto al Catálogo</h2>
+          </div>
+          <div style="padding:1.25rem;">
+            <form id="adminCreateProductForm" class="form-grid">
+              <div class="form-field">
+                <label for="newProdName">Nombre comercial</label>
+                <input class="form-control" id="newProdName" type="text" required placeholder="Ej. Crema Facial de Caléndula">
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="newProdCat">Categoría</label>
+                  <select class="form-control" id="newProdCat" required></select>
+                </div>
+                <div class="form-field">
+                  <label for="newProdBarcode">Código de barras</label>
+                  <input class="form-control" id="newProdBarcode" type="text" placeholder="Ej. 7709990010076">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="newProdFactoryPrice">Precio de fábrica (COP)</label>
+                  <input class="form-control" id="newProdFactoryPrice" type="number" min="0" step="500" value="20000" required>
+                </div>
+                <div class="form-field">
+                  <label for="newProdPrice">Precio de venta (COP)</label>
+                  <input class="form-control" id="newProdPrice" type="number" min="1000" step="500" value="38000" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="newProdMin">Stock mínimo (alerta)</label>
+                  <input class="form-control" id="newProdMin" type="number" min="1" value="8" required>
+                </div>
+                <div class="form-field">
+                  <label for="newProdImgSelect">Fotografía de estudio</label>
+                  <select class="form-control" id="newProdImgSelect">
+                    <option value="assets/products/serum-rosa-mosqueta.jpg">Frasco Gotero Ámbar</option>
+                    <option value="assets/products/jabon-calendula-avena.jpg">Jabón Artesanal</option>
+                    <option value="assets/products/champu-solido-romero.jpg">Barra Sólida</option>
+                    <option value="assets/products/tonico-agua-rosas.jpg">Bruma / Tónico</option>
+                    <option value="assets/products/manteca-corporal-karite.jpg">Tarro Crema / Manteca</option>
+                    <option value="assets/products/aceite-capilar-argan.jpg">Aceite Capilar Bambú</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="newProdImgFile">O subir fotografía propia desde tu equipo (opcional)</label>
+                <input class="form-control" id="newProdImgFile" type="file" accept="image/png,image/jpeg,image/webp">
+              </div>
+              <div class="form-field">
+                <label for="newProdDesc">Descripción y beneficios</label>
+                <textarea class="form-control" id="newProdDesc" rows="3" required placeholder="Describe ingredientes activos, beneficios y modo de uso..."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Agregar Producto al Catálogo</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Productos Actuales (Edición Completa)</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Fábrica / Venta</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="adminCatalogEditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editor de Redes Sociales, Teléfonos y Correo del Pie de Página -->
+      <div class="panel-card" style="margin-top:1.5rem;" id="adminSocialConfigCard">
+        <div class="panel-card-header">
+          <h2 class="panel-card-title">Redes Sociales y Contacto Público (Pie de Página)</h2>
+        </div>
+        <div style="padding:1.25rem;">
+          <form id="siteConfigForm" class="form-grid">
+            <div class="form-field">
+              <label for="cfgMessage">Mensaje de invitación en redes sociales</label>
+              <input class="form-control" id="cfgMessage" type="text" required>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="cfgFacebook">Enlace directo Facebook</label>
+                <input class="form-control" id="cfgFacebook" type="url" required placeholder="https://www.facebook.com/...">
+              </div>
+              <div class="form-field">
+                <label for="cfgInstagram">Enlace directo Instagram</label>
+                <input class="form-control" id="cfgInstagram" type="url" required placeholder="https://www.instagram.com/...">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="cfgTiktok">Enlace directo TikTok</label>
+                <input class="form-control" id="cfgTiktok" type="url" required placeholder="https://www.tiktok.com/@...">
+              </div>
+              <div class="form-field">
+                <label for="cfgEmail">Correo electrónico de contacto</label>
+                <input class="form-control" id="cfgEmail" type="email" required placeholder="contacto@lorenaquintero.co">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="cfgPhones">Teléfonos / WhatsApp (separados por · si hay varios)</label>
+              <input class="form-control" id="cfgPhones" type="text" required placeholder="+57 310 458 9012 · +57 315 620 7781">
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit">Guardar Redes y Contacto</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACKEND ADMIN 3: PRODUCTOS CON MENOS ROTACIÓN
+         =================================================================== -->
+    <section id="view-rotacion" class="view-section" data-admin-only hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Productos con Menor Rotación</h1>
+          <p>Identifica referencias estancadas o de baja salida para evitar compras innecesarias y activar promociones.</p>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2 class="panel-card-title">Ranking de Menor a Mayor Movimiento de Salida</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Unidades Vendidas</th>
+                <th>Stock Actual</th>
+                <th>Capital Inmovilizado (Fábrica)</th>
+                <th>Última Salida</th>
+                <th>Diagnóstico</th>
+              </tr>
+            </thead>
+            <tbody id="lowRotationTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACKEND ADMIN 4: LOTES Y PROVEEDORES (Con último ingreso y saldo)
+         =================================================================== -->
+    <section id="view-lotes" class="view-section" data-admin-only hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Lotes Activos &amp; Proveedores</h1>
+          <p>Control de caducidad FEFO, fecha de ingreso del último pedido, unidades ingresadas por proveedor y existencias restantes.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="btnOpenQuickLotModal">+ Registrar Ingreso de Lote / Proveedor</button>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Lotes en Bodega</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Lote / Código</th>
+                  <th>Producto</th>
+                  <th>Ingreso / Vence</th>
+                  <th>Cantidad</th>
+                </tr>
+              </thead>
+              <tbody id="lotsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Proveedores Autorizados</h2>
+          </div>
+          <div id="providersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACKEND ADMIN 5: HISTORIAL DE VENTAS Y ESCÁNER DE CÓDIGO DE BARRAS
+         =================================================================== -->
+    <section id="view-historial" class="view-section" data-admin-only hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Historial de Ventas, Escáner y Trazabilidad</h1>
+          <p>Consulta fecha y hora de salida, cliente comprador y lote exacto con su código de barras.</p>
+        </div>
+      </div>
+
+      <!-- Escáner rápido para registrar ingreso o salida por código de barras -->
+      <form id="adminBarcodeScannerForm" class="scanner-strip">
+        <strong style="font-size:0.86rem; color:var(--brand-forest); white-space:nowrap;">Escáner Código de Barras:</strong>
+        <input class="form-control" id="scanBarcodeInput" type="text" required placeholder="Escanea o escribe código (ej. 7709990010014)">
+        <select class="form-control" id="scanTypeSelect" style="flex:0 0 155px;">
+          <option value="SALIDA">Registrar Salida (Venta)</option>
+          <option value="ENTRADA">Registrar Ingreso</option>
+        </select>
+        <input class="form-control" id="scanClientInput" type="text" placeholder="Cliente (si es venta)" style="flex:0 1 190px;">
+        <button class="btn btn-primary btn-sm" type="submit">Escanear y Registrar</button>
+      </form>
+
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2 class="panel-card-title">Registro de Salidas y Entradas</h2>
+          <div class="category-filters" id="historySubTabs">
+            <button class="filter-chip is-active" type="button" data-hist-tab="general">Historial Completo</button>
+            <button class="filter-chip" type="button" data-hist-tab="fecha-salida">Fecha y Hora de Salida</button>
+            <button class="filter-chip" type="button" data-hist-tab="clientes">Clientes Vendidos</button>
+            <button class="filter-chip" type="button" data-hist-tab="lotes-barras">Lote &amp; Código de Barras</button>
+          </div>
+        </div>
+        <div class="table-scroll" id="historyTableContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BACKEND ADMIN 6: PESTAÑA DE DEVOLUCIONES
+         =================================================================== -->
+    <section id="view-devoluciones" class="view-section" data-admin-only hidden>
+      <div class="page-heading">
+        <div>
+          <h1>Control de Devoluciones</h1>
+          <p>Registra el motivo puntual de devolución, fecha y lote exacto del producto devuelto.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Registrar Nueva Devolución</h2>
+          </div>
+          <div style="padding:1.25rem;">
+            <form id="returnForm" class="form-grid">
+              <div class="form-field">
+                <label for="retLotSelect">Lote del producto devuelto</label>
+                <select class="form-control" id="retLotSelect" required></select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="retDate">Fecha de devolución</label>
+                  <input class="form-control" id="retDate" type="date" required>
+                </div>
+                <div class="form-field">
+                  <label for="retQty">Cantidad devuelta</label>
+                  <input class="form-control" id="retQty" type="number" min="1" value="1" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="retClient">Cliente que realiza la devolución</label>
+                <input class="form-control" id="retClient" type="text" required placeholder="Ej. Laura Méndez">
+              </div>
+              <div class="form-field">
+                <label for="retReason">Motivo puntual de devolución</label>
+                <textarea class="form-control" id="retReason" rows="2" required placeholder="Ej. Gotero roto en transporte / Empaque abollado / Cambio de referencia"></textarea>
+              </div>
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.86rem; cursor:pointer;">
+                <input type="checkbox" id="retRestock" checked>
+                <span>Producto apto: reingresar unidades al stock del lote</span>
+              </label>
+              <button class="btn btn-primary" type="submit">Guardar Devolución</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Historial de Devoluciones</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Lote &amp; Producto</th>
+                  <th>Cant.</th>
+                  <th>Motivo Puntual</th>
+                  <th>Stock</th>
+                </tr>
+              </thead>
+              <tbody id="returnsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA INTERACTIVO (Redes sociales, teléfonos y correo)
+       ===================================================================== -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <!-- =====================================================================
+       VISOR LIGHTBOX IN-PAGE (Ampliar foto sin salir de la página principal)
+       ===================================================================== -->
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-frame">
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+      <div class="lightbox-details">
+        <div>
+          <div class="lightbox-close-row">
+            <span class="product-category-label" id="lightboxCategory"></span>
+            <button class="btn btn-outline btn-sm" type="button" id="btnCloseLightbox">Cerrar</button>
+          </div>
+          <h2 class="lightbox-title" id="lightboxTitle"></h2>
+          <p class="lightbox-desc" id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-register-prompt" id="lightboxRegisterPrompt" hidden>
+          <span>¿Deseas registrarte para guardar tus datos en futuros pedidos?</span>
+          <button class="btn btn-outline btn-sm" type="button" id="btnLightboxRegister">Registrarse</button>
+        </div>
+        <div id="lightboxActions" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:1rem; border-top:1px solid var(--border-hairline);">
+          <span class="lightbox-price tabular-nums" id="lightboxPrice"></span>
+          <button class="btn btn-primary" type="button" id="btnLightboxAddCart">+ Agregar al pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CARRITO DE PEDIDO CON ESCÁNER DE PRODUCTO AL FINALIZAR COMPRA
+       ===================================================================== -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de pedido">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Tu Carrito de Pedido</h2>
+      <button class="btn btn-ghost btn-sm" type="button" id="btnCloseCart">Cerrar</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+        <span style="color:var(--text-secondary); font-size:0.9rem;">Subtotal estimado</span>
+        <strong class="tabular-nums" id="cartSubtotal" style="font-size:1.25rem; color:var(--brand-forest);">$ 0</strong>
+      </div>
+
+      <!-- Verificación / Escaneo de código de barras al finalizar compra -->
+      <div id="checkoutScanBox" hidden>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--brand-forest); text-transform:uppercase; letter-spacing:0.06em;">
+          Escaneo de Producto al Finalizar Compra
+        </div>
+        <div class="scan-verify-list" id="checkoutScanList"></div>
+        <div style="display:flex; gap:0.45rem; margin-bottom:0.7rem;">
+          <input class="form-control" id="checkoutBarcodeInput" type="text" placeholder="Escanear código de barras..." style="padding:0.45rem 0.7rem; font-size:0.82rem;">
+          <button class="btn btn-outline btn-sm" type="button" id="btnScanVerifyOne">Validar</button>
+          <button class="btn btn-outline btn-sm" type="button" id="btnScanAllAuto">Escanear todos</button>
+        </div>
+      </div>
+
+      <div id="cartRegisterPrompt" class="lightbox-register-prompt" style="margin-bottom:0.75rem;" hidden>
+        <span>¿Deseas registrarte antes de confirmar o continuar con tus datos básicos?</span>
+        <button class="btn btn-outline btn-sm" type="button" id="btnCartAskRegister">Registrarse</button>
+      </div>
+
+      <form id="checkoutForm" class="form-grid">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="checkoutName">Nombre completo</label>
+            <input class="form-control" id="checkoutName" type="text" required placeholder="Ej. Camila Rojas">
+          </div>
+          <div class="form-field">
+            <label for="checkoutPhone">Teléfono</label>
+            <input class="form-control" id="checkoutPhone" type="tel" required placeholder="+57 300 000 0000">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="checkoutAddress">Dirección</label>
+            <input class="form-control" id="checkoutAddress" type="text" required placeholder="Ej. Cra 15 # 24-18">
+          </div>
+          <div class="form-field">
+            <label for="checkoutEmail">Correo electrónico</label>
+            <input class="form-control" id="checkoutEmail" type="email" required placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="checkoutDelivery">Modalidad</label>
+            <select class="form-control" id="checkoutDelivery">
+              <option value="Mostrador">Retiro en mostrador</option>
+              <option value="Domicilio">Envío a domicilio</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="checkoutNotes">Nota (opcional)</label>
+            <input class="form-control" id="checkoutNotes" type="text" placeholder="Ej. Empaque regalo">
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.84rem; cursor:pointer; color:var(--text-primary);">
+          <input type="checkbox" id="checkoutElectronicInvoice">
+          <span>Deseo recibir <strong>Factura Electrónica</strong> en mi correo</span>
+        </label>
+        <button class="btn btn-primary" type="submit" id="btnCheckoutSubmit" style="width:100%; padding:0.75rem;">
+          Finalizar Compra y Registrar Salida Escaneada
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- MODAL: REGISTRO / INICIO DE SESIÓN (Incluye opción Iniciar sesión como Admin) -->
+  <div class="modal-dialog" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="authModalTitle">Cuenta y Acceso</h2>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cerrar</button>
+    </div>
+    <div class="modal-body" id="authModalBody"></div>
+  </div>
+
+  <!-- MODAL: EDICIÓN COMPLETA DE PRODUCTO (Nombre, precios, foto, textos, código) -->
+  <div class="modal-dialog" id="productEditModal" role="dialog" aria-modal="true" aria-labelledby="productEditTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="productEditTitle">Editar Producto del Catálogo</h2>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cerrar</button>
+    </div>
+    <div class="modal-body" id="productEditBody"></div>
+  </div>
+
+  <!-- MODAL: INGRESO DE LOTE / PROVEEDOR -->
+  <div class="modal-dialog" id="quickCreateModal" role="dialog" aria-modal="true" aria-labelledby="quickCreateTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="quickCreateTitle">Ingreso de Lote o Proveedor</h2>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cerrar</button>
+    </div>
+    <div class="modal-body" id="quickCreateBody"></div>
+  </div>
+
+  <!-- MODAL: INSPECTOR BASE DE DATOS SQLITE -->
+  <div class="modal-dialog" id="dbModal" role="dialog" aria-modal="true" aria-labelledby="dbModalTitle">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="dbModalTitle">Base de Datos Relacional</h2>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cerrar</button>
+    </div>
+    <div class="modal-body" id="dbModalBody"></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script defer src="js/db/seedData.js"></script>
+  <script defer src="js/db/dbAdapter.js"></script>
+  <script defer src="js/ui/helpers.js"></script>
+  <script defer src="js/ui/app.js"></script>
+</body>
+</html>
